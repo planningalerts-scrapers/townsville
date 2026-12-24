@@ -220,6 +220,13 @@ RSpec.describe Scraper do
     end
   end
 
+  describe "certificate verification" do
+    it "is turned off, as morph.io lacks the root the site's chain needs" do
+      agent = described_class.new.instance_variable_get(:@agent)
+      expect(agent.verify_mode).to eq(OpenSSL::SSL::VERIFY_NONE)
+    end
+  end
+
   describe "the Australian proxy" do
     around do |example|
       ENV["MORPH_AUSTRALIAN_PROXY"] = "http://morph:example@proxy.example.org:8888"
