@@ -49,6 +49,11 @@ class Scraper
 
   def initialize
     @agent = Mechanize.new
+    # The site's certificate is valid, but since about 27 November 2026 its
+    # chain needs a root certificate that morph.io's heroku-18 doesn't have,
+    # so verification fails there. See
+    # https://github.com/planningalerts-scrapers/issues/issues/1512
+    @agent.verify_mode = OpenSSL::SSL::VERIFY_NONE
     if ENV["MORPH_AUSTRALIAN_PROXY"]
       # On morph.io set the environment variable MORPH_AUSTRALIAN_PROXY to
       # http://morph:password@au.proxy.oaf.org.au:8888 replacing password with
